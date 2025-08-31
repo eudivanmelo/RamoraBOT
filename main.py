@@ -26,7 +26,7 @@ from game import Game
 from pointers import Pointers
 from help import Help
 
-from gui.widgets import CharacterListWidget
+from gui.widgets import CharacterListWidget, MenuBarWidget
 
 def resource_path(relative_path):
     try:
@@ -240,7 +240,7 @@ class Main(QMainWindow):
         self.setCentralWidget(self.central_widget)
 
         # Menu Bar
-        # self.create_menu_bar()
+        self.create_menu_bar()
 
         # Layouts
         main_layout = QVBoxLayout(self.central_widget)
@@ -273,18 +273,8 @@ class Main(QMainWindow):
 
     def create_menu_bar(self):
         # Cria a barra de menus
-        menu_bar = QMenuBar(self)
-        menu_bar.setStyleSheet(self.menu_style)
+        menu_bar = MenuBarWidget(self)
         self.setMenuBar(menu_bar)
-
-        # Adiciona botões ao menu bar com espaçamento
-        menu_layout = QHBoxLayout()
-        menu_layout.setContentsMargins(0, 0, 0, 0)
-        menu_layout.setSpacing(2)
-
-        menu_widget = QWidget()
-        menu_widget.setLayout(menu_layout)
-        menu_bar.setCornerWidget(menu_widget, Qt.Corner.TopRightCorner)
 
     def open_url(self, url):
         webbrowser.open(url)
@@ -303,6 +293,21 @@ class Main(QMainWindow):
         self.bc_button.setStyleSheet(self.side_button_style)
         self.help_button = QPushButton("Help")
         self.help_button.setStyleSheet(self.side_button_style)
+
+        self.website_button = QPushButton("Website")
+        self.website_button.setStyleSheet(self.side_button_style)
+        # self.website_button.setIcon(QIcon(resource_path("chrome.ico")))
+        self.website_button.clicked.connect(lambda: self.open_url("tonyrogerio.com.br"))
+
+        self.youtube_button = QPushButton("YouTube")
+        self.youtube_button.setStyleSheet(self.side_button_style)
+        # self.youtube_button.setIcon(QIcon(resource_path("youtube.ico")))
+        self.youtube_button.clicked.connect(lambda: self.open_url("https://www.youtube.com/@tonyr0xx/videos"))
+
+        self.donate_button = QPushButton("Donate")
+        self.donate_button.setStyleSheet(self.donate_style)
+        # self.donate_button.setIcon(QIcon(resource_path("donate.ico")))
+        self.donate_button.clicked.connect(lambda: self.open_url("tonyrogerio.com.br/donations"))
 
         # Button actions
         self.home_button.clicked.connect(lambda: self.central_area.setCurrentIndex(0))  # Home no índice 0

@@ -1,0 +1,242 @@
+/* Estilo para GroupContainerWidget */
+#GroupContainerWidgetTitle {
+    color: #fafafa;
+    font-weight: bold;
+    font-size: 20px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+    padding: 0 0 8px 8px;
+    background: transparent;
+}
+
+#GroupContainerWidgetScrollArea {
+    background: transparent;
+    border: none;
+}
+
+QScrollArea#GroupContainerWidgetScrollArea > QWidget {
+    background: transparent;
+}
+
+QLabel#EmptyGroupMessage {
+    color: #888888;
+    font-size: 14px;
+    font-style: italic;
+    padding: 40px;
+    background: transparent;
+}
+
+QWidget#PlayerInfoWidget {
+    border: 1px solid #333333;
+    border-radius: 4px;
+    background: #1e1e1e;
+    margin: 0 2px;
+}
+
+QPushButton#StartAllButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #464647;
+    border-radius: 2px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: normal;
+    min-height: 22px;
+}
+
+QPushButton#StartAllButton:hover {
+    background: #2a2d2e;
+    border-color: #464647;
+    color: #ffffff;
+}
+
+QPushButton#StartAllButton:pressed {
+    background: #37373d;
+    border-color: #464647;
+}
+
+QPushButton#StartAllButton:disabled {
+    background: transparent;
+    color: #656565;
+    border-color: #3c3c3c;
+}
+
+QPushButton#StopAllButton {
+    background: transparent;
+    color: #f14c4c;
+    border: 1px solid #464647;
+    border-radius: 2px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: normal;
+    min-height: 22px;
+}
+
+QPushButton#StopAllButton:hover {
+    background: #2a2d2e;
+    border-color: #f14c4c;
+    color: #f14c4c;
+}
+
+QPushButton#StopAllButton:pressed {
+    background: #37373d;
+    border-color: #f14c4c;
+}
+
+QPushButton#StopAllButton:disabled {
+    background: transparent;
+    color: #656565;
+    border-color: #3c3c3c;
+}
+
+/* Barras de progresso - HP (vermelho) */
+QProgressBar#PlayerHPBar {
+    background-color: #2b2b2b;
+    border: 1px solid #404040;
+    border-radius: 3px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+QProgressBar#PlayerHPBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                               stop:0 #e74c3c, stop:0.5 #c0392b, stop:1 #a93226);
+    border-radius: 2px;
+    margin: 1px;
+}
+
+QProgressBar#PlayerHPBar:disabled::chunk {
+    background: #5d4e75;
+}
+
+/* Barras de progresso - MP (azul) */
+QProgressBar#PlayerMPBar {
+    background-color: #2b2b2b;
+    border: 1px solid #404040;
+    border-radius: 3px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+QProgressBar#PlayerMPBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                               stop:0 #3498db, stop:0.5 #2980b9, stop:1 #1f4e79);
+    border-radius: 2px;
+    margin: 1px;
+}
+
+QProgressBar#PlayerMPBar:disabled::chunk {
+    background: #4a6741;
+}
+
+QPushButton#PlayerStartButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #374151;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: normal;
+    min-height: 18px;
+    min-width: 80px;
+}
+
+QPushButton#PlayerStartButton:hover {
+    background: #2a2d2e;
+    border-color: #464647;
+    color: #ffffff;
+}
+
+QPushButton#PlayerStartButton:pressed {
+    background: #37373d;
+    border-color: #464647;
+}
+
+QPushButton#PlayerStartButton:disabled {
+    background: transparent;
+    color: #6b7280;
+    border-color: #374151;
+}
+
+QPushButton#PlayerStopButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #374151;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: normal;
+    min-height: 18px;
+    min-width: 80px;
+}
+
+QPushButton#PlayerStopButton:hover {
+    background: #2a2d2e;
+    border-color: #464647;
+    color: #ffffff;
+}
+
+QPushButton#PlayerStopButton:pressed {
+    background: #37373d;
+    border-color: #464647;
+}
+
+QPushButton#PlayerStopButton:disabled {
+    background: transparent;
+    color: #6b7280;
+    border-color: #374151;
+}
+
+QPushButton#PlayerDetailsButton {
+    background: transparent;
+    color: #3b82f6;
+    border: 1px solid #374151;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: normal;
+    min-height: 18px;
+    min-width: 80px;
+}
+
+QPushButton#PlayerDetailsButton:hover {
+    background: #1f2937;
+    border-color: #3b82f6;
+    color: #60a5fa;
+}
+
+QPushButton#PlayerDetailsButton:pressed {
+    background: #374151;
+    border-color: #3b82f6;
+}
+
+QPushButton#PlayerDetailsButton:disabled {
+    background: transparent;
+    color: #6b7280;
+    border-color: #374151;
+}
+
+/* Labels dos jogadores */
+QLabel#PlayerNameLabel {
+    color: #f9fafb;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QLabel#PlayerLevelLabel {
+    color: #d1d5db;
+    font-size: 12px;
+}
+
+QWidget#PlayerInfoWidget:hover {
+    border-color: #4b5563;
+}
+
+QLabel#PlayerXPLabel {
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: normal;
+}

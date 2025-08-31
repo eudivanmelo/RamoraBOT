@@ -47,6 +47,10 @@ QMenu::item:selected {
     color: #ffffff;
 }
 
+QMenu::item:disabled {
+    color: #777777;
+}
+
 QMenu::separator {
     height: 1px;
     background: #373737;
@@ -55,7 +59,7 @@ QMenu::separator {
 QScrollBar:vertical {
     background: #232323;
     width: 12px;
-    margin: 2px 0 2px 0;
+    margin: 0 0 0 4px;
     border-radius: 4px;
 }
 

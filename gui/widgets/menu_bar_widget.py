@@ -18,7 +18,7 @@ class MenuBarWidget(QMenuBar):
 
         # Adicione ações aos menus
         settings_menu.addAction("Teclas").triggered.connect(self._open_keys_dialog)
-        settings_menu.addAction("Ponteiros de Memória")
+        settings_menu.addAction("Ponteiros de Memória").setDisabled(True)
 
         about_menu.addAction("Ajuda").triggered.connect(self._open_help_page)
         about_menu.addSeparator()

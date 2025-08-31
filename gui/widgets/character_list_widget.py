@@ -8,14 +8,14 @@ from PyQt6.QtSvg import QSvgRenderer
 from PyQt6.QtGui import QPixmap, QPainter
 
 from utils import load_stylesheet, load_svg_icon_path
+from core.models import PlayerData
 
 class CharacterListWidget(QWidget):
-    itemSelected = pyqtSignal(str, str)
+    itemSelected = pyqtSignal(object, str)
     
     def __init__(self, parent=None):
         super().__init__(parent)
         
-        # Dicionário para armazenar grupos e personagens
         self.data = {
             "Sem Grupo": []
         }
@@ -91,31 +91,29 @@ class CharacterListWidget(QWidget):
     def load_data(self):
         """Carrega os dados no QTreeView."""
         self.model.clear()
-        
         # Adiciona os personagens 'sem grupo' diretamente na raiz
-        for char_name in self.data.get("Sem Grupo", []):
-            # Aqui você pode definir o status real se tiver, por enquanto use "offline"
-            char_item = QStandardItem(char_name)
-            char_item.setIcon(self._get_character_icon("offline"))  # ou "online" se desejar
-            char_item.setData({"type": "character", "name": char_name, "group": None}, Qt.ItemDataRole.UserRole)
+        for player in self.data.get("Sem Grupo", []):
+            char_item = QStandardItem(player.name)
+            char_item.setIcon(self._get_character_icon("online" if player.connected else "offline"))
+            char_item.setData({"type": "character", "player": player, "group": None}, Qt.ItemDataRole.UserRole)
             self.model.appendRow(char_item)
 
         # Adiciona os grupos com seus personagens
-        for group_name, characters in self.data.items():
+        for group_name, players in self.data.items():
             if group_name == "Sem Grupo":
                 continue
 
             group_item = QStandardItem(group_name)
-            group_item.setData({"type": "group", "name": group_name}, Qt.ItemDataRole.UserRole)
+            group_item.setData({"type": "group", "name": group_name, "players": players}, Qt.ItemDataRole.UserRole)
             group_item.setFlags(group_item.flags() | Qt.ItemFlag.ItemIsDropEnabled)
             font = QFont("Segoe UI", 13, QFont.Weight.Bold)
             group_item.setFont(font)
             self.model.appendRow(group_item)
 
-            for char_name in characters:
-                char_item = QStandardItem(char_name)
-                char_item.setIcon(self._get_character_icon("offline"))  # ou "online"
-                char_item.setData({"type": "character", "name": char_name, "group": group_name}, Qt.ItemDataRole.UserRole)
+            for player in players:
+                char_item = QStandardItem(player.name)
+                char_item.setIcon(self._get_character_icon("online" if player.connected else "offline"))
+                char_item.setData({"type": "character", "player": player, "group": group_name}, Qt.ItemDataRole.UserRole)
                 group_item.appendRow(char_item)
 
         self.tree_view.expandAll()
@@ -124,16 +122,16 @@ class CharacterListWidget(QWidget):
         """Adiciona um personagem, opcionalmente a um grupo."""
         if not character_name.strip():
             return
-            
         character_name = character_name.strip()
-        
+        player = PlayerData(pid=None)
+        player.name = character_name
+        # Aqui você pode preencher outros campos do PlayerData se necessário
         if group_name and group_name != "Sem Grupo":
             if group_name not in self.data:
                 self.create_group(group_name)
-            self.data[group_name].append(character_name)
+            self.data[group_name].append(player)
         else:
-            self.data["Sem Grupo"].append(character_name)
-        
+            self.data["Sem Grupo"].append(player)
         self.load_data()
     
     def create_group(self, group_name):
@@ -259,7 +257,11 @@ class CharacterListWidget(QWidget):
             if item:
                 data = item.data(Qt.ItemDataRole.UserRole)
                 if data:
-                    self.itemSelected.emit(data["name"], data["type"])
+                    if data["type"] == "character":
+                        self.itemSelected.emit(data["player"], "character")
+                    elif data["type"] == "group":
+                        # Emitir (nome_do_grupo, lista_de_players)
+                        self.itemSelected.emit((data["name"], data["players"]), "group")
 
     def on_item_double_clicked(self, index):
         """Callback para duplo clique em item."""
@@ -323,7 +325,8 @@ class CharacterListWidget(QWidget):
                             for group_name in groups:
                                 if group_name != current_group:
                                     action = QAction(group_name, self)
-                                    action.triggered.connect(lambda checked, gn=group_name: self.move_character_to_group(data["name"], current_group, gn))
+                                    # Corrigir: usar o nome do player
+                                    action.triggered.connect(lambda checked, gn=group_name: self.move_character_to_group(data["player"].name, current_group, gn))
                                     move_menu.addAction(action)
                         
                         # Opção para criar novo grupo
