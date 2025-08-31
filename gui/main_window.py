@@ -1,0 +1,51 @@
+from PyQt6.QtWidgets import QMainWindow, QMessageBox, QHBoxLayout, QWidget
+from PyQt6.QtCore import Qt
+
+from .widgets import CharacterListWidget, MenuBarWidget
+from utils import load_stylesheet
+from settings import TITLE_DISPLAY
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(TITLE_DISPLAY)
+        self.setFixedSize(850, 600)
+        self.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowMaximizeButtonHint)
+        self._start_pos = None
+        
+        try:
+            self.init_ui()
+        except FileNotFoundError as e:
+            QMessageBox.critical(self, "Erro", str(e))
+            import sys
+            sys.exit(1)
+
+    def add_demo_items(self):
+        """
+        Função temporária para adicionar grupos e personagens à lista.
+        Personalize conforme necessário. Remover no futuro!
+        """
+        self.character_list_widget.create_group("Farmers")
+        self.character_list_widget.create_group("BC Team")
+        self.character_list_widget.add_character("TonyR0xx", group_name="Farmers")
+        self.character_list_widget.add_character("Ramora", group_name="BC Team")
+        self.character_list_widget.add_character("NovoPersonagem")
+
+    def init_ui(self):
+        """Inicializa a interface do usuário."""
+        self.setStyleSheet(load_stylesheet("main_window.qss"))
+
+        self.menu_bar = MenuBarWidget(self)
+        self.setMenuBar(self.menu_bar)
+
+        # Crie um widget central e defina o layout nele
+        central_widget = QWidget(self)
+        self._layout = QHBoxLayout(central_widget)
+
+        # Criação do widget de personagens
+        self.character_list_widget = CharacterListWidget(self)
+        self._layout.addWidget(self.character_list_widget)
+
+        self.setCentralWidget(central_widget)
+
+        self.add_demo_items()

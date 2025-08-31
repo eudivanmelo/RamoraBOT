@@ -26,6 +26,7 @@ from game import Game
 from pointers import Pointers
 from help import Help
 
+from gui.widgets import CharacterListWidget
 
 def resource_path(relative_path):
     try:
@@ -303,21 +304,6 @@ class Main(QMainWindow):
         self.help_button = QPushButton("Help")
         self.help_button.setStyleSheet(self.side_button_style)
 
-        self.website_button = QPushButton("Website")
-        self.website_button.setStyleSheet(self.side_button_style)
-        # self.website_button.setIcon(QIcon(resource_path("chrome.ico")))
-        self.website_button.clicked.connect(lambda: self.open_url("tonyrogerio.com.br"))
-
-        self.youtube_button = QPushButton("YouTube")
-        self.youtube_button.setStyleSheet(self.side_button_style)
-        # self.youtube_button.setIcon(QIcon(resource_path("youtube.ico")))
-        self.youtube_button.clicked.connect(lambda: self.open_url("https://www.youtube.com/@tonyr0xx/videos"))
-
-        self.donate_button = QPushButton("Donate")
-        self.donate_button.setStyleSheet(self.donate_style)
-        # self.donate_button.setIcon(QIcon(resource_path("donate.ico")))
-        self.donate_button.clicked.connect(lambda: self.open_url("tonyrogerio.com.br/donations"))
-
         # Button actions
         self.home_button.clicked.connect(lambda: self.central_area.setCurrentIndex(0))  # Home no índice 0
         self.keys_button.clicked.connect(lambda: self.central_area.setCurrentIndex(1))  # Keys no índice 1
@@ -371,18 +357,22 @@ class Main(QMainWindow):
         self.update_button.setMinimumWidth(76)
         self.update_button.clicked.connect(self.update_list)
 
-        # List widget
-        self.right_list = QListWidget()
-        self.right_list.setMaximumWidth(180)
-        self.right_list.setMinimumWidth(180)
+        # # List widget
+        # self.right_list = QListWidget()
+        # self.right_list.setMaximumWidth(180)
+        # self.right_list.setMinimumWidth(180)
 
-        self.right_list.setStyleSheet("font-weight: bold; font-size: 18px; font-family: Consolas")
-        self.right_list.itemClicked.connect(self.on_character_selected)  # Conecta o evento de clique
-        self.right_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.right_list.customContextMenuRequested.connect(self.show_context_menu)
+        # self.right_list.setStyleSheet("font-weight: bold; font-size: 18px; font-family: Consolas")
+        # self.right_list.itemClicked.connect(self.on_character_selected)  # Conecta o evento de clique
+        # self.right_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        # self.right_list.customContextMenuRequested.connect(self.show_context_menu)
 
-        # Add widgets to layout
-        self.right_layout_list.addWidget(self.right_list)
+        self.character_list = CharacterListWidget(self)
+        self.character_list.set_item_clicked(self.on_character_selected)
+        self.right_layout_list.addWidget(self.character_list)
+
+        # # Add widgets to layout
+        self.right_layout_list.addWidget(self.character_list)
 
         self.right_list_buttons_layout = QHBoxLayout()
         self.right_list_buttons_layout.addWidget(self.home_page.save_button)
@@ -397,10 +387,10 @@ class Main(QMainWindow):
         copy_action = QAction("Copy Name", self)
         copy_action.triggered.connect(self.copy_selected_item)
         context_menu.addAction(copy_action)
-        context_menu.exec(self.right_list.mapToGlobal(pos))
+        context_menu.exec(self.character_list.mapToGlobal(pos))
 
     def copy_selected_item(self):
-        selected_item = self.right_list.currentItem()
+        selected_item = self.character_list.currentItem()
         if selected_item:
             clipboard = QApplication.clipboard()
             clipboard.setText(selected_item.text())
@@ -512,8 +502,8 @@ class Main(QMainWindow):
     def update_list(self):
         try:
             self.find_window_by_title()
-            # Verifica se o atributo right_list já foi inicializado
-            if hasattr(self, 'right_list'):
+            # Verifica se o atributo character_list já foi inicializado
+            if hasattr(self, 'character_list'):
                 self.load_window_data()
             else:
                 # Se right_list ainda não existe, apenas salva os dados para uso posterior
@@ -526,18 +516,22 @@ class Main(QMainWindow):
         try:
             with open('characters/hwnd.json', 'r') as file:
                 hwnd_data = json.load(file)
-                self.right_list.clear()
+                self.character_list.clear()
                 for item in hwnd_data:
                     # Adicionar apenas o nome do personagem à lista
                     character_name = item.get('character_name', 'Home')
-                    self.right_list.addItem(character_name)
+                    self.character_list.addItem(character_name)
         except FileNotFoundError:
             print("Arquivo hwnd.json não encontrado.")
 
-    def on_character_selected(self, item):
+    def on_character_selected(self, character_name, type_):
         self.unlock = True
         """Evento chamado ao selecionar um personagem na lista."""
-        self.character_name = item.text()
+        if type_ == "character":
+            self.character_name = character_name
+        else:
+            self.character_name = None
+            
         if self.character_name in self.character_pid_map:
             selected_pid = self.character_pid_map[self.character_name]
 

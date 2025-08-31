@@ -1,0 +1,49 @@
+QWidget {
+    background-color: #1e1e1e;
+    color: #cccccc;
+    font-family: 'Segoe UI', sans-serif;
+}
+QLabel {
+    font-weight: bold;
+    font-size: 14px;
+    padding-left: 4px;
+}
+
+QTreeView {
+    background-color: #1e1e1e;
+    border: none;
+    color: #cccccc;
+    font-size: 13px;
+    padding: 0px;
+    border-top: 1px solid #333333;
+}
+QTreeView::item {
+    height: 24px;
+}
+QTreeView::item:selected {
+    background-color: #007acc;
+    color: #ffffff;
+}
+QTreeView::item:hover:!selected {
+    background-color: #383838;
+}
+
+QPushButton {
+    margin: 0px;
+    border: 0px solid #555555;
+    color: #cccccc;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border-radius: 4px;
+}
+
+QPushButton:hover {
+    background-color: #555555;
+}
+
+QPushButton:pressed {
+    background-color: #007acc;
+    color: #ffffff;
+}

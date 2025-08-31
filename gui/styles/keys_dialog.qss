@@ -1,0 +1,67 @@
+QDialog {
+    background: #1e1e1e;
+    color: #cccccc;
+    font-family: 'Segoe UI', 'Consolas', 'Arial', sans-serif;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+QLabel {
+    color: #cccccc;
+    font-size: 15px;
+}
+
+QLabel.skill1, QLabel.skill2, QLabel.skill3 {
+    color: #9390DB;
+    font-weight: bold;
+    font-size: 18px;
+}
+QLabel.skill4, QLabel.skill5, QLabel.skill6 {
+    color: #FF1493;
+    font-weight: bold;
+    font-size: 18px;
+}
+QLabel.healing, QLabel.cure, QLabel.sun {
+    color: #00FA9A;
+    font-weight: bold;
+    font-size: 18px;
+}
+QLabel.sin {
+    color: #FF4500;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+QPushButton {
+    background: #007acc;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 18px;
+    font-weight: bold;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background: #005a9e;
+}
+
+QLineEdit {
+    background: #232323;
+    color: #cccccc;
+    border: 1px solid #4e4e4e;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 15px;
+}
+
+QScrollArea {
+    background: transparent;
+    border: none;
+}
+
+QFrame.legend {
+    background: #232323;
+    border-radius: 8px;
+    margin: 8px 0 8px 0;
+    padding: 8px 12px;
+}

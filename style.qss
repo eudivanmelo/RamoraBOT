@@ -2,7 +2,7 @@
 QWidget {
     background-color: #232b30;
     color: #dbdbdb;
-    font: 'Consolas;
+    font: 'Consolas';
     font-size: 14px;
 }
 
@@ -36,33 +36,3 @@ QLineEdit:focus, QTextEdit:focus {
 QLabel {
     color: #dbdbdb;  /* Texto branco */
 }
-
-
-QListWidget {
-        font-family: Consolas;
-        font-size: 10px;
-        color: #e0e0e0;  /* Texto em cinza claro */
-        background-color: #2a2a2a;  /* Fundo da lista */
-        border: 2px solid #444444;  /* Borda cinza escura */
-        border-radius: 2px;
-        padding: 0px;
-    }
-
-    QListWidget::item {
-        background-color: #2a2a2a;  /* Fundo dos itens */
-        border-radius: 4px;
-        padding: 2px;
-        margin-bottom: 2px;
-    }
-
-    QListWidget::item:hover {
-        background-color: #4d4d4d;  /* Fundo ao passar o mouse */
-    }
-
-    QListWidget::item:selected {
-        background-color: #3a5c70;  /* Fundo azul claro quando selecionado */
-        color: #ffffff;  /* Texto branco quando selecionado */
-    }
-
-
-
