@@ -73,6 +73,8 @@ class KeysDialog(QDialog):
             input_field = QLineEdit(str(self.keys_data[key_name]))
             input_field.setFixedHeight(24)
             input_field.setMaximumWidth(70)
+            # Conectar para salvar automaticamente quando o texto mudar
+            input_field.textChanged.connect(lambda text, key=key_name: self.auto_save_key(key, text))
             self.keys_data[key_name] = input_field
             if i < keys_per_column:
                 label_column1.addWidget(label)
@@ -102,12 +104,18 @@ class KeysDialog(QDialog):
         main_layout.addLayout(btn_layout)
 
     def load_keys_data(self):
+        """Carrega dados das teclas do arquivo characters/keys.json"""
+        import os
         try:
-            keys_path = resource_path('data/keys.json')
-            with open(keys_path, 'r', encoding='utf-8') as file:
+            # Garantir que o diretório existe
+            os.makedirs("characters", exist_ok=True)
+            
+            # Tentar carregar de characters/keys.json
+            with open('characters/keys.json', 'r', encoding='utf-8') as file:
                 return json.load(file)
         except Exception:
-            return {
+            # Se não existir, criar com valores padrão
+            default_keys = {
                 "SKILL_1": "5",
                 "SKILL_2": "2",
                 "SKILL_3": "3",
@@ -137,16 +145,38 @@ class KeysDialog(QDialog):
                 "BATTLE_POTION_HP": "F7",
                 "BATTLE_POTION_MP": "F8"
             }
+            # Salvar valores padrão
+            self.save_keys_data(default_keys)
+            return default_keys
 
-    def save_keys(self):
-        keys_path = resource_path('data/keys.json')
-        data = {key: field.text() for key, field in self.keys_data.items()}
+    def save_keys_data(self, data):
+        """Salva dados das teclas no arquivo characters/keys.json"""
+        import os
         try:
-            with open(keys_path, 'w', encoding='utf-8') as file:
+            # Garantir que o diretório existe
+            os.makedirs("characters", exist_ok=True)
+            
+            with open('characters/keys.json', 'w', encoding='utf-8') as file:
                 json.dump(data, file, ensure_ascii=False, indent=4)
-            self.accept()
         except Exception as e:
             print(f"Erro ao salvar keys.json: {e}")
+
+    def auto_save_key(self, key, value):
+        """Salva automaticamente quando uma tecla é alterada"""
+        # Criar um dicionário temporário com os valores atuais
+        current_data = {}
+        for k, field in self.keys_data.items():
+            if k == key:
+                current_data[k] = value
+            else:
+                current_data[k] = field.text()
+        self.save_keys_data(current_data)
+
+    def save_keys(self):
+        """Salva as teclas configuradas"""
+        data = {key: field.text() for key, field in self.keys_data.items()}
+        self.save_keys_data(data)
+        self.accept()
 
     def get_label_style(self, key_name):
         if key_name in ["SKILL_1", "SKILL_2", "SKILL_3"]:

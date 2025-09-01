@@ -258,7 +258,9 @@ class CharacterListWidget(QWidget):
                 data = item.data(Qt.ItemDataRole.UserRole)
                 if data:
                     if data["type"] == "character":
-                        self.itemSelected.emit(data["player"], "character")
+                        # Emitir o nome do personagem ao invés do objeto completo
+                        player_name = data["player"].name if hasattr(data["player"], 'name') else str(data["player"])
+                        self.itemSelected.emit(player_name, "character")
                     elif data["type"] == "group":
                         # Emitir (nome_do_grupo, lista_de_players)
                         self.itemSelected.emit((data["name"], data["players"]), "group")

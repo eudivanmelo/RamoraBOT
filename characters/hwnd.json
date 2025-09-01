@@ -2,19 +2,49 @@
     {
         "hwnd": 394254,
         "pid": 17896,
-        "name": "Talisman Online | White Horse [NEW] | ver.6139\n",
+        "name": "Lyra",
         "character_name": "Lyra"
+    },
+    {
+        "hwnd": 1377162,
+        "pid": 3900,
+        "name": "MyTamer12",
+        "character_name": "MyTamer12"
+    },
+    {
+        "hwnd": 459852,
+        "pid": 9940,
+        "name": "MyTamer11",
+        "character_name": "MyTamer11"
+    },
+    {
+        "hwnd": 263322,
+        "pid": 8592,
+        "name": "MyTamer10",
+        "character_name": "MyTamer10"
+    },
+    {
+        "hwnd": 657206,
+        "pid": 15664,
+        "name": "MyTamer09",
+        "character_name": "MyTamer09"
+    },
+    {
+        "hwnd": 263940,
+        "pid": 4792,
+        "name": "MyFairy03",
+        "character_name": "MyFairy03"
     },
     {
         "hwnd": 329546,
         "pid": 4040,
-        "name": "Talisman Online | White Horse [NEW] | ver.6139\n",
+        "name": "MyFairy04",
         "character_name": "MyFairy04"
     },
     {
         "hwnd": 853822,
         "pid": 17992,
-        "name": "Talisman Online | White Horse [NEW] | ver.6139\n",
+        "name": "MyTamer14",
         "character_name": "MyTamer14"
     },
     {
@@ -34,35 +64,5 @@
         "pid": 7532,
         "name": "Talisman Online | White Horse [NEW] | ver.6139\n",
         "character_name": "MyTamer16"
-    },
-    {
-        "hwnd": 1377162,
-        "pid": 3900,
-        "name": "MyTamer12",
-        "character_name": "MyTamer12"
-    },
-    {
-        "hwnd": 657206,
-        "pid": 15664,
-        "name": "MyTamer09",
-        "character_name": "MyTamer09"
-    },
-    {
-        "hwnd": 263322,
-        "pid": 8592,
-        "name": "MyTamer10",
-        "character_name": "MyTamer10"
-    },
-    {
-        "hwnd": 459852,
-        "pid": 9940,
-        "name": "MyTamer11",
-        "character_name": "MyTamer11"
-    },
-    {
-        "hwnd": 263940,
-        "pid": 4792,
-        "name": "MyFairy03",
-        "character_name": "MyFairy03"
     }
 ]

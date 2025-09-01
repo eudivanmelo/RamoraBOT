@@ -17,6 +17,7 @@ class Pointers:
         self.HP_BUFF_POINTER = self.get_pointer(self.CLIENT + 0x00D450EC, offsets=[0xE0])
         self.MAX_HP_POINTER = self.get_pointer(self.CLIENT + 0x00D450EC, offsets=[0xDC])
         self.GOLD_POINTER = self.get_pointer(self.CLIENT + 0x00D450EC, offsets=[0x410])
+        self.XP_POINTER = self.get_pointer(self.CLIENT + 0x00C20980, offsets=[0x330])
 
         self.MANA_POINTER = self.get_pointer(self.CLIENT + 0x00D450EC, offsets=[0x3BC])
         self.MANA_BUFF_POINTER = self.get_pointer(self.CLIENT + 0x00D450EC, offsets=[0x6F0])
@@ -297,6 +298,9 @@ class Pointers:
 
     def get_gold(self):
         return self.read_value(self.GOLD_POINTER, data_type="int")
+
+    def get_current_xp(self):
+        return self.read_value(self.XP_POINTER, data_type="int")
 
     def bag_1_quantity(self):
         return self.read_value(self.BAG_1, data_type="int")
