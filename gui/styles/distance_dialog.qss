@@ -1,0 +1,252 @@
+/* Diálogo de Configuração de Distância */
+QDialog {
+    background: #1e1e1e;
+    color: #cccccc;
+    font-family: 'Segoe UI', 'Consolas', 'Arial', sans-serif;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+QLabel#DialogTitle {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+QLabel#DialogDescription {
+    color: #cccccc;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+QLabel#DialogValueLabel {
+    color: #00d4ff;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+QLabel#DialogMinMaxLabel {
+    color: #999999;
+    font-size: 12px;
+}
+
+QSlider#DialogSlider {
+    height: 20px;
+}
+
+QSlider#DialogSlider::groove:horizontal {
+    border: 1px solid #3c3c3c;
+    height: 6px;
+    background: #2c2c2c;
+    border-radius: 3px;
+}
+
+QSlider#DialogSlider::handle:horizontal {
+    background: #007acc;
+    border: 1px solid #005a9e;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    margin: -6px 0;
+}
+
+QSlider#DialogSlider::handle:horizontal:hover {
+    background: #00a0ff;
+}
+
+QSlider#DialogSlider::sub-page:horizontal {
+    background: #007acc;
+    border-radius: 3px;
+}
+
+QPushButton#DialogOkButton {
+    background: #007acc;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 80px;
+}
+
+QPushButton#DialogOkButton:hover {
+    background: #005a9e;
+}
+
+QPushButton#DialogOkButton:pressed {
+    background: #004080;
+}
+
+QPushButton#DialogCancelButton {
+    background: #484848;
+    color: #cccccc;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 80px;
+}
+
+QPushButton#DialogCancelButton:hover {
+    background: #606060;
+}
+
+QPushButton#DialogCancelButton:pressed {
+    background: #404040;
+}
+
+/* Dialog CheckBox */
+QCheckBox#DialogCheckBox {
+    font-size: 12px;
+    color: #cccccc;
+    spacing: 8px;
+}
+
+QCheckBox#DialogCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+}
+
+QCheckBox#DialogCheckBox::indicator:unchecked {
+    border: 1px solid #3c3c3c;
+    background-color: #2d2d30;
+    border-radius: 2px;
+}
+
+QCheckBox#DialogCheckBox::indicator:checked {
+    border: 1px solid #007acc;
+    background-color: #007acc;
+    border-radius: 2px;
+    image: url(data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M13.78%203.22a.75.75%200%20010%201.06L6.28%2011.78a.75.75%200%2001-1.06%200L2.22%208.78a.75.75%200%20111.06-1.06L6%2010.44l6.72-6.72a.75.75%200%20011.06%200z%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E);
+}
+
+QCheckBox#DialogCheckBox::indicator:hover {
+    border: 1px solid #1177bb;
+}
+
+/* Dialog LineEdit */
+QLineEdit#DialogLineEdit {
+    background-color: #2d2d30;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: #cccccc;
+    min-height: 20px;
+}
+
+QLineEdit#DialogLineEdit:focus {
+    border: 1px solid #007acc;
+}
+
+QLineEdit#DialogLineEdit:hover {
+    border: 1px solid #1177bb;
+}
+
+/* Dialog SpinBox */
+QSpinBox#DialogSpinBox {
+    background-color: #2d2d30;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 12px;
+    color: #cccccc;
+    min-height: 20px;
+    min-width: 60px;
+}
+
+QSpinBox#DialogSpinBox:focus {
+    border: 1px solid #007acc;
+}
+
+QSpinBox#DialogSpinBox:hover {
+    border: 1px solid #1177bb;
+}
+
+QSpinBox#DialogSpinBox::up-button {
+    background-color: #3c3c3c;
+    border: none;
+    border-radius: 2px;
+    width: 16px;
+}
+
+QSpinBox#DialogSpinBox::down-button {
+    background-color: #3c3c3c;
+    border: none;
+    border-radius: 2px;
+    width: 16px;
+}
+
+QSpinBox#DialogSpinBox::up-button:hover,
+QSpinBox#DialogSpinBox::down-button:hover {
+    background-color: #007acc;
+}
+
+QSpinBox#DialogSpinBox::up-arrow {
+    image: url(data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M8%205l3%203H5l3-3z%22%20fill%3D%22%23cccccc%22/%3E%3C/svg%3E);
+    width: 12px;
+    height: 12px;
+}
+
+QSpinBox#DialogSpinBox::down-arrow {
+    image: url(data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M8%2011L5%208h6l-3%203z%22%20fill%3D%22%23cccccc%22/%3E%3C/svg%3E);
+    width: 12px;
+    height: 12px;
+}
+
+/* Dialog TabWidget */
+QTabWidget#DialogTabWidget {
+    background-color: #1e1e1e;
+}
+
+QTabWidget#DialogTabWidget::pane {
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    background-color: #2d2d30;
+    padding: 8px;
+}
+
+QTabWidget#DialogTabWidget::tab-bar {
+    alignment: center;
+}
+
+QTabBar::tab {
+    background-color: #3c3c3c;
+    color: #cccccc;
+    padding: 8px 16px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    font-size: 12px;
+}
+
+QTabBar::tab:selected {
+    background-color: #007acc;
+    color: #ffffff;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #1177bb;
+}
+
+/* Dialog GroupBox */
+QGroupBox {
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffffff;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 8px;
+    padding: 0 4px 0 4px;
+    background-color: #1e1e1e;
+}

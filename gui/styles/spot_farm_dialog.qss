@@ -1,0 +1,100 @@
+/* Diálogo de Configuração de Spot Farm */
+QDialog {
+    background: #1e1e1e;
+    color: #cccccc;
+    font-family: 'Segoe UI', 'Consolas', 'Arial', sans-serif;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+QLabel#DialogTitle {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+QLabel#DialogFieldLabel {
+    color: #cccccc;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+QLineEdit {
+    background: #2c2c2c;
+    border: 2px solid #3c3c3c;
+    border-radius: 4px;
+    padding: 6px 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: 'Consolas', 'Arial', sans-serif;
+    min-height: 18px;
+    max-height: 22px;
+}
+
+QLineEdit:focus {
+    border-color: #007acc;
+    background: #333333;
+}
+
+QLineEdit:hover {
+    border-color: #505050;
+}
+
+QPushButton {
+    background: #0e639c;
+    color: #ffffff;
+    border: 1px solid #1177bb;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 24px;
+    max-height: 28px;
+    min-width: 100px;
+}
+
+QPushButton:hover {
+    background: #1177bb;
+    border-color: #1488cc;
+}
+
+QPushButton:pressed {
+    background: #0d5aa7;
+    border-color: #0e639c;
+}
+
+QPushButton#IconButton {
+    min-width: 22px;
+    max-width: 22px;
+    min-height: 22px;
+    max-height: 22px;
+    padding: 4px;
+    border-radius: 4px;
+    background: #0e639c;
+    border: 2px solid #1177bb;
+}
+
+QPushButton#IconButton:hover {
+    background: #1177bb;
+    border-color: #1488cc;
+}
+
+QDialogButtonBox QPushButton {
+    background: #0e639c;
+    color: #ffffff;
+    border: 1px solid #1177bb;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 70px;
+    min-height: 26px;
+    max-height: 28px;
+}
+
+QDialogButtonBox QPushButton:hover {
+    background: #1177bb;
+    border-color: #1488cc;
+}

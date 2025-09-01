@@ -49,7 +49,9 @@ class MainWindow(QMainWindow):
 
         self._group_container = GroupContainerWidget(self)
         self._content_widget.addWidget(self._group_container)
-        self._content_widget.addWidget(CharacterContainerWidget(self))
+        
+        self._character_container = CharacterContainerWidget(self)
+        self._content_widget.addWidget(self._character_container)
         self._layout.addWidget(self._content_widget)
 
         self.setCentralWidget(central_widget)
@@ -63,6 +65,9 @@ class MainWindow(QMainWindow):
             self._group_container.set_players(players)
             self._content_widget.setCurrentIndex(1)
         elif item_type == "character":
+            # Configurar o widget do personagem com os dados
+            player_data = item_data
+            self._character_container.set_player_data(player_data)
             self._content_widget.setCurrentIndex(2)
         else:
             self._content_widget.setCurrentIndex(0)

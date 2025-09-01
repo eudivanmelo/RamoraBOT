@@ -4,6 +4,18 @@
 
 ## Version 1.0.0
 
+### 01/11/2025: Sistema de Diálogos de Configuração
+
+- **Implementação de diálogos especializados** para configurações avançadas:
+  - **DeleterConfigDialog**: Configuração completa do sistema de deletar items com controle de intervalo (10s-300s) e habilitação/desabilitação
+  - **SellItemsConfigDialog**: Diálogo abrangente para configuração de venda automática com abas para configurações gerais e coordenadas
+  - **DistanceConfigDialog**: Diálogo para configuração de distância máxima (já implementado)
+- **Sistema de abas no diálogo de venda** separando configurações gerais (NPC, máximo de items, mount, teleport) das coordenadas específicas
+- **Integração completa com CharacterContainerWidget** através de botões de configuração ao lado dos checkboxes principais
+- **Extensão do sistema de estilos QSS** com suporte a novos componentes (TabWidget, GroupBox, SpinBox, LineEdit, CheckBox melhorados)
+- **Remoção de configurações avançadas da interface principal** movendo-as para diálogos especializados para melhor organização
+- **Métodos getter para todas as configurações** permitindo acesso programático às configurações dos diálogos
+- **Configurações padrão inteligentes** baseadas na análise do código existente no main.py e game.py
 
 ### 31/08/2025: Refatoração e melhorias
 

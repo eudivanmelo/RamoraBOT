@@ -1,0 +1,359 @@
+/* Estilo para CharacterContainerWidget */
+#CharacterContainerWidgetTitle {
+    color: #fafafa;
+    font-weight: bold;
+    font-size: 20px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+    padding: 0 0 8px 8px;
+    background: transparent;
+}
+
+#CharacterContainerWidgetScrollArea {
+    background: transparent;
+    border: none;
+}
+
+QScrollArea#CharacterContainerWidgetScrollArea > QWidget {
+    background: transparent;
+}
+
+/* Container principal do personagem */
+QWidget#CharacterInfoContainer {
+    border: 1px solid #333333;
+    border-radius: 6px;
+    background: #1e1e1e;
+    padding: 8px;
+}
+
+/* Frames dos grupos */
+QFrame#CharacterGroupFrame {
+    border: 1px solid #404040;
+    border-radius: 4px;
+    background: #252525;
+    padding: 2px;
+}
+
+/* Títulos dos grupos */
+QLabel#CharacterGroupTitle {
+    color: #007acc;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+    background: transparent;
+    border: none;
+}
+
+/* Título do personagem */
+QLabel#CharacterNameTitle {
+    color: #fafafa;
+    font-weight: bold;
+    font-size: 16px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+    background: transparent;
+}
+
+/* Labels de informações básicas */
+QLabel#CharacterLevelLabel {
+    color: #d1d5db;
+    font-size: 14px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+}
+
+QLabel#CharacterXPLabel {
+    color: #9ca3af;
+    font-size: 14px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+}
+
+/* Barras de progresso - HP (vermelho) */
+QProgressBar#CharacterHPBar {
+    background-color: #1c1c1c;
+    border: 1px solid #555555;
+    border-radius: 2px;
+    text-align: center;
+    color: #ffffff;
+    font: bold 12px 'Consolas';
+    min-height: 18px;
+    max-height: 18px;
+}
+
+QProgressBar#CharacterHPBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                               stop:0 #DC143C, stop:0.5 #FF6347, stop:1 #FF4500);
+    border-radius: 2px;
+}
+
+/* Barras de progresso - MP (azul) */
+QProgressBar#CharacterMPBar {
+    background-color: #1c1c1c;
+    border: 2px solid #555555;
+    border-radius: 2px;
+    text-align: center;
+    color: #ffffff;
+    font: bold 12px 'Consolas';
+    min-height: 18px;
+    max-height: 18px;
+}
+
+QProgressBar#CharacterMPBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                               stop:0 #3498db, stop:0.5 #2980b9, stop:1 #1f4e79);
+    border-radius: 2px;
+}
+
+QProgressBar#CharacterMPBar:disabled {
+    background-color: #2a2a2a;
+    color: #777777;
+    border-color: #555555;
+}
+
+QProgressBar#CharacterMPBar:disabled::chunk {
+    background: #555555;
+}
+
+/* Barra de HP do alvo (laranja) */
+QProgressBar#CharacterTargetHPBar {
+    background-color: #1c1c1c;
+    border: 2px solid #363636;
+    border-radius: 2px;
+    text-align: center;
+    color: #ffffff;
+    font: bold 11px 'Consolas';
+    min-height: 20px;
+    max-height: 20px;
+}
+
+QProgressBar#CharacterTargetHPBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                               stop:0 #FF8C00, stop:0.5 #FFA500, stop:1 #FFB347);
+    border-radius: 2px;
+}
+
+/* ComboBoxes de configuração */
+QComboBox#CharacterComboBox {
+    background: #2b2b2b;
+    color: #d4d4d4;
+    border: 1px solid #464647;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    min-height: 18px;
+}
+
+QComboBox#CharacterComboBox:hover {
+    border-color: #007acc;
+}
+
+QComboBox#CharacterComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox#CharacterComboBox::down-arrow {
+    image: none;
+    border: 2px solid #d4d4d4;
+    border-left: none;
+    border-top: none;
+    width: 6px;
+    height: 4px;
+    margin-right: 4px;
+}
+
+QComboBox#CharacterComboBox QAbstractItemView {
+    background: #232323;
+    color: #d4d4d4;
+    border: 1px solid #464647;
+    selection-background-color: #007acc;
+}
+
+/* Sliders */
+QSlider#CharacterSlider {
+    height: 20px;
+}
+
+QSlider#CharacterSlider::groove:horizontal {
+    background: #2b2b2b;
+    height: 6px;
+    border-radius: 3px;
+    border: 1px solid #464647;
+}
+
+QSlider#CharacterSlider::handle:horizontal {
+    background: #007acc;
+    border: 1px solid #464647;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    margin: -6px 0;
+}
+
+QSlider#CharacterSlider::handle:horizontal:hover {
+    background: #0086d1;
+}
+
+/* CheckBoxes */
+QCheckBox#CharacterCheckBox {
+    color: #d4d4d4;
+    font-size: 12px;
+    spacing: 8px;
+}
+
+QCheckBox#CharacterCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #464647;
+    border-radius: 2px;
+    background: #2b2b2b;
+}
+
+QCheckBox#CharacterCheckBox::indicator:checked {
+    background: #007acc;
+    border-color: #007acc;
+}
+
+QCheckBox#CharacterCheckBox::indicator:checked:hover {
+    background: #0086d1;
+}
+
+/* Botões de ação */
+QPushButton#CharacterActionButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #464647;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: normal;
+    min-height: 20px;
+    min-width: 80px;
+}
+
+QPushButton#CharacterActionButton:hover {
+    background: #2a2d2e;
+    border-color: #007acc;
+    color: #ffffff;
+}
+
+QPushButton#CharacterActionButton:pressed {
+    background: #37373d;
+    border-color: #007acc;
+}
+
+QPushButton#CharacterActionButton:disabled {
+    background: transparent;
+    color: #656565;
+    border-color: #3c3c3c;
+}
+
+/* Botão Start (verde) */
+QPushButton#CharacterStartButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #464647;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+QPushButton#CharacterStartButton:hover {
+    background: #66CDAA;
+    border-color: #696969;
+}
+
+QPushButton#CharacterStartButton:pressed {
+    background: #3CB371;
+    border-color: #696969;
+    color: #d4d4d4;
+}
+
+/* Botão Stop (vermelho) */
+QPushButton#CharacterStopButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #464647;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+QPushButton#CharacterStopButton:hover {
+    background: #DC143C;
+    border-color: #696969;
+}
+
+QPushButton#CharacterStopButton:pressed {
+    background: #FF6347;
+    border-color: #696969;
+    color: #d4d4d4;
+}
+
+/* Botão Save */
+QPushButton#CharacterSaveButton {
+    background: transparent;
+    color: #cccccc;
+    border: 1px solid #464647;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+    width: 76px;
+}
+
+QPushButton#CharacterSaveButton:hover {
+    background: #00BFFF;
+    border-color: #696969;
+}
+
+QPushButton#CharacterSaveButton:pressed {
+    background: #87CEEB;
+    border-color: #696969;
+    color: #d4d4d4;
+}
+
+/* LineEdits */
+QLineEdit#CharacterLineEdit {
+    background: #2b2b2b;
+    color: #d4d4d4;
+    border: 1px solid #464647;
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    min-width: 110px;
+    max-width: 110px;
+}
+
+QLineEdit#CharacterLineEdit:hover {
+    border-color: #007acc;
+}
+
+QLineEdit#CharacterLineEdit:focus {
+    border-color: #007acc;
+    background: #1e1e1e;
+}
+
+/* Labels para configurações */
+QLabel#CharacterConfigLabel {
+    color: #fafafa;
+    font-weight: bold;
+    font-size: 12px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+}
+
+QLabel#CharacterValueLabel {
+    color: #d4d4d4;
+    font-size: 12px;
+    font-family: Consolas, 'Segoe UI', Arial, sans-serif;
+}
+
+/* Separadores/Divisores */
+QFrame#CharacterSeparator {
+    background: #373737;
+    border: none;
+    height: 1px;
+    margin: 8px 0;
+}
